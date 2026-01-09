@@ -11,6 +11,32 @@ async function getCurrentTabUrl() {
 const saveButton = document.querySelector('.save-btn');
 
 
+function addButtonToInstagramMessages() {
+    var controls = document.querySelectorAll('.x6s0dn4')[28]
+    async function rectify(message) {
+        console.log('Rectifying message:', message);
+    }
+
+    controls.appendChild(document.createElement('button')).innerText = 'Grammar Check Pro'; 
+    controls.lastChild.addEventListener('click', () => {
+        var message = document.querySelector('span[data-lexical-text="true"]').innerHTML;
+        rectify(message); 
+    });
+    const instaGradient = "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)";
+
+    // Apply styles
+    controls.lastChild.style.background = instaGradient;
+    controls.lastChild.style.color = 'White';
+    controls.lastChild.style.font = 'bold 14px Arial, sans-serif';
+    controls.lastChild.style.border = 'none';
+    controls.lastChild.style.padding = '4px 8px';
+    controls.lastChild.style.marginLeft = '8px';
+    controls.lastChild.style.borderRadius = '10px';
+    controls.lastChild.style.cursor = 'pointer';
+
+}
+
+
 function addButtonToTwitter() {
     var controls = document.querySelector('div[role="tablist"]');
     async function rectify(tweet) {
@@ -38,7 +64,7 @@ saveButton.addEventListener('click', async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
     const xPattern = /https:\/\/(?:x|twitter)\.com\/([^\/]+)\/status\/(\d+)/;
-    const match = url.match(xPattern);
+    var match = url.match(xPattern);
     
     if(url==='https://x.com/compose/post' || match){
 
@@ -46,8 +72,16 @@ saveButton.addEventListener('click', async () => {
             target: { tabId: tab.id },
             function: addButtonToTwitter,
         });
-    
-        
 
+    }
+
+    const regex = /https?:\/\/(?:www\.)?instagram\.com\/direct\/t\/(\d+)/;
+    match = url.match(regex);
+
+    if(match){
+        chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            function: addButtonToInstagramMessages,
+        });
     }
 });
