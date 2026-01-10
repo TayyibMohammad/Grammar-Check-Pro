@@ -9,6 +9,5 @@ What it will do:
 initial support for 
 -Instagram  Done
 -Twitter    Done
--Linkedin
--Facebook
--Discord
+-Linkedin   Done
+-Discord    Done

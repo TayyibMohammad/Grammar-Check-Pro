@@ -1,6 +1,6 @@
 console.log('Popup script loaded');
-var controls = document.querySelector('div[role="tablist"]');
-console.log(controls);
+// var controls = document.querySelector('div[role="tablist"]');
+// console.log(controls);
 async function getCurrentTabUrl() {
 
     let queryOptions = { active: true, currentWindow: true };
@@ -54,7 +54,7 @@ function addButtonToTwitter() {
         controls.lastChild.style.color = 'Black';
         controls.lastChild.style.border = 'none';
         controls.lastChild.style.padding = '4px 8px';
-        controls.lastChild.style.marginLeft = '8px';
+        controls.lastChild.style.marginLeft = '4px';
         controls.lastChild.style.borderRadius = '10px';
         controls.lastChild.style.cursor = 'pointer';
 }
@@ -75,6 +75,77 @@ function addButtonToInstagramCaptions() {
 
     // Apply styles
     controls.lastChild.style.background = instaGradient;
+    controls.lastChild.style.color = 'White';
+    controls.lastChild.style.border = 'none';
+    controls.lastChild.style.padding = '2px';
+    controls.lastChild.style.marginLeft = '8px';
+    controls.lastChild.style.borderRadius = '2px';
+    controls.lastChild.style.cursor = 'pointer';
+}
+
+function addButtonToLinkedinCaptions() {
+   var controls = document.querySelector('.share-creation-state__schedule-and-post-container')
+    
+   console.log(controls);
+    async function rectify(caption) {
+        console.log('Rectifying caption:', caption);
+    }
+
+    controls.appendChild(document.createElement('button')).innerText = '➕'; 
+    controls.lastChild.addEventListener('click', () => {
+        var caption = document.querySelector('div.ql-editor p').innerHTML;
+        rectify(caption); 
+    });
+
+    // Apply styles
+    controls.lastChild.style.background = "#0A66C2";
+    controls.lastChild.style.color = 'White';
+    controls.lastChild.style.border = 'none';
+    controls.lastChild.style.padding = '2px';
+    controls.lastChild.style.marginLeft = '8px';
+    controls.lastChild.style.borderRadius = '2px';
+    controls.lastChild.style.cursor = 'pointer';
+}
+
+function addButtonToLinkedinComments() {
+    var controls = document.querySelector("button.comments-comment-box__submit-button--cr").parentElement
+
+
+   console.log(controls);
+    async function rectify(caption) {
+        console.log('Rectifying caption:', caption);
+    }
+
+    controls.appendChild(document.createElement('button')).innerText = '➕'; 
+    controls.lastChild.addEventListener('click', () => {
+        var caption = document.querySelector('div.ql-editor p').innerHTML;
+        rectify(caption); 
+    });
+
+    // Apply styles
+    controls.lastChild.style.background = "#0A66C2";
+    controls.lastChild.style.color = 'White';
+    controls.lastChild.style.border = 'none';
+    controls.lastChild.style.padding = '2px';
+    controls.lastChild.style.marginLeft = '8px';
+    controls.lastChild.style.borderRadius = '2px';
+    controls.lastChild.style.cursor = 'pointer';
+}
+
+function addButtonToDiscordMessages() {
+    var controls = document.querySelector('div.app-launcher-entrypoint').parentElement
+    async function rectify(message) {
+        console.log('Rectifying message:', message);
+    }
+
+    controls.appendChild(document.createElement('button')).innerText = '➕'; 
+    controls.lastChild.addEventListener('click', () => {
+        var message = document.querySelector('textarea').innerHTML;
+        rectify(message); 
+    });
+
+    // Apply styles
+    controls.lastChild.style.background = "#ffffff";
     controls.lastChild.style.color = 'White';
     controls.lastChild.style.border = 'none';
     controls.lastChild.style.padding = '2px';
@@ -119,4 +190,39 @@ saveButton.addEventListener('click', async () => {
             function: addButtonToInstagramCaptions,
         });
     }
+
+    regex = /\/in\/([\w-]+)\/overlay\/([\w-]+)/;
+    match = url.match(regex);
+
+    if (match) {
+        console.log('Linkedin profile detected');
+        chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            function: addButtonToLinkedinCaptions,
+        });
+    }
+
+    // comments-comment-box__submit-button--cr
+    regex = /\/in\/([\w\-\x80-\xff%]+)\/recent-activity/;
+    match = url.match(regex);
+
+    if (match) {
+        console.log('Linkedin profile Comment section detected');
+        chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            function: addButtonToLinkedinComments,
+        });
+    }
+
+    // regex = /\/in\/([\w\-\x80-\xff%]+)\/recent-activity/;
+    // match = url.match(regex);
+
+    if (url.startsWith("https://discord.com/channels/")) {
+        console.log('Discord Comment section detected');
+        chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            function: addButtonToDiscordMessages,
+        });
+    }
 });
+
