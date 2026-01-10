@@ -59,6 +59,30 @@ function addButtonToTwitter() {
         controls.lastChild.style.cursor = 'pointer';
 }
 
+function addButtonToInstagramCaptions() {
+   var controls = document.querySelectorAll('img[draggable="false"]')[1].parentElement.parentElement.parentElement.parentElement
+   console.log(controls);
+    async function rectify(caption) {
+        console.log('Rectifying caption:', caption);
+    }
+
+    controls.appendChild(document.createElement('button')).innerText = '➕'; 
+    controls.lastChild.addEventListener('click', () => {
+        var caption = document.querySelector('span[data-lexical-text="true"]').innerHTML;
+        rectify(caption); 
+    });
+    const instaGradient = "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)";
+
+    // Apply styles
+    controls.lastChild.style.background = instaGradient;
+    controls.lastChild.style.color = 'White';
+    controls.lastChild.style.border = 'none';
+    controls.lastChild.style.padding = '2px';
+    controls.lastChild.style.marginLeft = '8px';
+    controls.lastChild.style.borderRadius = '2px';
+    controls.lastChild.style.cursor = 'pointer';
+}
+
 saveButton.addEventListener('click', async () => {
     const url = await getCurrentTabUrl();
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -75,13 +99,24 @@ saveButton.addEventListener('click', async () => {
 
     }
 
-    const regex = /https?:\/\/(?:www\.)?instagram\.com\/direct\/t\/(\d+)/;
+    var regex = /https?:\/\/(?:www\.)?instagram\.com\/direct\/t\/(\d+)/;
     match = url.match(regex);
 
     if(match){
         chrome.scripting.executeScript({
             target: { tabId: tab.id },
             function: addButtonToInstagramMessages,
+        });
+    }
+
+    regex = /(?:instagram\.com\/)([A-Za-z0-9_.]+)/;
+    match = url.match(regex);
+
+    if (match) {
+        console.log('Instagram profile detected');
+        chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            function: addButtonToInstagramCaptions,
         });
     }
 });

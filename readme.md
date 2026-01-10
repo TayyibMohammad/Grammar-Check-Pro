@@ -7,8 +7,8 @@ What it will do:
 
 
 initial support for 
--Instagram
--Twitter
+-Instagram  Done
+-Twitter    Done
 -Linkedin
 -Facebook
 -Discord
